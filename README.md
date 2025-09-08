@@ -1,1 +1,3 @@
-# longitudinal_analysis_mci
+
+
+C:\workkspace\longitudinal_analysis_mci_env\Scripts
