@@ -6,7 +6,7 @@ output/
 data/
 # C extensions
 *.so
-
+nohup.out
 # Distribution / packaging
 .Python
 build/

@@ -2,7 +2,7 @@ import logging
 import os
 from datetime import datetime
 
-output_dir = 'C:/workkspace/longitudinal_analysis_mci/output'
+output_dir = '/home/jhahn/longitudinal_analysis_mci/output'
 #output_dir = 'd:/output/mci'
 
 cols_demo = ['AGE','PTGENDER','PTEDUCAT','APOE4']

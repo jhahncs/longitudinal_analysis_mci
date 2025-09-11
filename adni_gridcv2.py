@@ -69,7 +69,7 @@ import importlib
 
 
 import pickle 
-output_dir = '/disk2/output/mci'
+output_dir = 'output'
 
 with open(output_dir+'/raw_imputed.pkl', 'rb') as f:
     df_dict = pickle.load(f)
@@ -130,7 +130,7 @@ lasso = LogisticRegression(n_jobs=n_jobs ,
     solver='saga')
 # XGB
 param_learning_rate = [0.01,0.1,1.0]
-param_iter = [1000,10000,100000]
+param_iter = [100]
 alpha_set = [0.0001, 0.01, 1]
 
 param_n_estimators =  [100, 500]
@@ -304,7 +304,7 @@ for class_type in my_adni.rnd_filter_groups:
                     else:
                         feature_comb.append((class_type,cols_comb, m, p, _cols, []))
                    
-                                                
+'''
 base_dir = output_dir+'/gsea/20240227'
 
 file_list = os.listdir(base_dir)
@@ -326,7 +326,7 @@ for _f in file_list:
     name = _f.replace('.txt',"").replace('common_probes_cumci_ad_deseq2_0_05_',"")
     #print(_f)
     #feature_comb.append((name,(0, 0, 0, 0, 1), 'mmse', 0.05, [],rnas))
-
+'''                                                
 _row_list = []
 for class_type, cols_comb,  rna_filter, pvalue, features, rna_features in feature_comb:
     #if cols_comb[1] == 1:
@@ -346,7 +346,7 @@ feature_comb_df
 
 
 # In[8]:
-
+'''
 
 _rna_mci_ad = list(feature_comb_df[ (feature_comb_df['class_type']=='cumci_ad') & (feature_comb_df['cols_comb']==(0, 0, 0, 0, 1)) & (feature_comb_df['rna_filter_pvalue']==0.05)	 ]['rna_features'].values[0])
 
@@ -363,7 +363,7 @@ for _f in file_list:
     
     #print(len(set(_rna).intersection(set(_rna_mci_ad))))
 
-
+'''
 # In[9]:
 
 
@@ -385,7 +385,7 @@ for class_type in my_adni.rnd_filter_groups:
             _row['rna_filter_pvalue'] = p
             _row['# of features'] = num_of_rna
             _row_list.append(_row)
-
+'''
 base_dir = output_dir+'/gsea/20240227'
 
 file_list = os.listdir(base_dir)
@@ -419,7 +419,7 @@ for _f in file_list:
     _row['rna_filter_pvalue'] = 0.05
     _row['# of features'] = len(rnas)
     #_row_list.append(_row)
-
+'''
 rna_feature_df = pd.DataFrame(_row_list)
 rna_feature_df
 
@@ -447,7 +447,7 @@ feature_comb_df[feature_comb_df['rna_filter']=='mmse']
 
 #_model_list = [('svm',svm,param_svm,'m'),('ridge',ridge,param_ridge,'b'),('rf',rf,param_rf,'g'),('lasso',lasso,param_lasso,'r'),('xgb',xgb,param_xgb,'y')]
 _model_list = [('svm',svm,param_svm,'m'),('ridge',ridge,param_ridge,'b'),('rf',rf,param_rf,'g'),('lasso',lasso,param_lasso,'r')]
-_model_list = [('svm',svm,param_svm,'m')]
+#_model_list = [('svm',svm,param_svm,'m')]
 
 _scaler_list = [('None',None),('StandardScaler', StandardScaler()), ('MinMaxScaler', MinMaxScaler()), ('MaxAbsScaler', MaxAbsScaler()), ('RobustScaler', RobustScaler()), ('Normalizer', Normalizer())]
 _scaler_list = [('None',None)]
@@ -481,7 +481,8 @@ for event_value_method in _event_value_methods:
     
             df_sub = df_dict[event_value_method][['time','event'] + features].merge(df_rna[rna_features], left_index = True, right_index = True)
             
-            df_sub = my_adni.adni_common.data_filtering_by_classtype(target_class_type,df_sub)                                
+            df_sub = my_adni.adni_common.data_filtering_by_classtype(target_class_type,df_sub)   
+            df_sub['event'] = df_sub['event'].astype('category')                             
             _data_x = df_sub[ [a for a in df_sub.columns if a not in ['event','time']] ]
             _data_y = df_sub['event']
             
@@ -532,8 +533,8 @@ my_adni.logger.info(str(len(exp_config_list)))
 
 
 
-_exp_config_list = random.sample(exp_config_list, k=1000)
-#_exp_config_list = exp_config_list
+_exp_config_list = random.sample(exp_config_list , k=1000)
+_exp_config_list = exp_config_list
 
 
 

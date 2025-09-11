@@ -90,7 +90,7 @@ def get_probe_set(_dir, _class_type, method, p):
         _list = f.read().splitlines()   
     return _list
 
-
+pd.set_option('future.no_silent_downcasting', True)
 def data_filtering_by_classtype(_class_type, _df_original):
     _df = _df_original.copy(deep=True)
     _df = _df[ (_df['event'] == '0') | (_df['event'] == '1')| (_df['event'] == '1_2') ]
